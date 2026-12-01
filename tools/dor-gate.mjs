@@ -12,8 +12,8 @@ const PLACEHOLDER_PATTERNS = [
   /<initial state/i,
   /<action/i,
   /<expected/i,
-  /TBD/i,
-  /TODO/i,
+  /\bTBD\b/i,
+  /\bTODO\b/i,
 ];
 
 function isPlaceholder(text) {
@@ -108,6 +108,21 @@ export function evaluateDor({ prBody = "", changedFiles = [], repoRoot = process
       }
       if (isPlaceholder(designSection)) {
         failures.push(`Spec \`${specRelPath}\` is missing a filled \`## Design Plan\` section.`);
+      }
+
+      const touchedSource = changedFiles.filter(isSourceCodeFile);
+      if (touchedSource.length > 0) {
+        const lowerSpec = specContent.toLowerCase();
+        const hasRelevance = touchedSource.some((f) => {
+          const stem = path.basename(f, path.extname(f)).toLowerCase();
+          const area = f.split("/")[0].toLowerCase();
+          return lowerSpec.includes(stem) || lowerSpec.includes(area);
+        });
+        if (!hasRelevance) {
+          failures.push(
+            `Spec \`${specRelPath}\` does not mention any changed area/file stem (${touchedSource.slice(0, 2).join(", ")}).`
+          );
+        }
       }
     }
   }

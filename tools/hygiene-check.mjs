@@ -10,7 +10,21 @@ const IGNORE_DIRS = new Set([".git", "node_modules", "dist", "tmp", "log", "stor
 const FORBIDDEN_TOKEN_HASHES = new Set([
   "7704d9bef76cf1a7463e7ee53ab63361b86557c9cb39a63f2e220b468a81bcc1",
   "3a031d429980dba4cf3052d70593ec52c7a30ebf513e58a81a90d9710e4e212e",
+  "e24ff4e7e13d450631ff082802d1f178750eaab0f935d032cbda087c17a32389",
+  "fcb9c8cbf3f2a5ee512dd0963a49257f4519a18310c209a6035f5e35b1a235d2",
 ]);
+
+// Technical PG schema & Rails module files intentionally preserved for migration/Zeitwerk integrity
+const PRODUCT_ID_ALLOWLIST = [
+  "api/db/schema.rb",
+  "api/db/migrate/",
+  "api/config/database.yml",
+  "api/config/application.rb",
+];
+
+function isAllowlistedForProductId(rel) {
+  return PRODUCT_ID_ALLOWLIST.some((p) => (p.endsWith("/") ? rel.startsWith(p) : rel === p));
+}
 
 for (const extra of (process.env.FORBIDDEN_NAMES || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)) {
   FORBIDDEN_TOKEN_HASHES.add(crypto.createHash("sha256").update(extra).digest("hex"));
@@ -43,10 +57,15 @@ function walk(dir, hits) {
       }
 
       const text = fs.readFileSync(full, "utf8");
-      const tokens = text.toLowerCase().match(/[a-z0-9]+/g) || [];
+      const tokens = text.toLowerCase().match(/[a-z0-9_]+/g) || [];
       for (const tok of tokens) {
         if (tok.length >= 5 && FORBIDDEN_TOKEN_HASHES.has(sha256(tok))) {
-          hits.push(`${rel}: matched forbidden name hash (${sha256(tok).slice(0, 12)})`);
+          const h = sha256(tok);
+          const isProductSchemaToken =
+            h === "e24ff4e7e13d450631ff082802d1f178750eaab0f935d032cbda087c17a32389" ||
+            h === "fcb9c8cbf3f2a5ee512dd0963a49257f4519a18310c209a6035f5e35b1a235d2";
+          if (isProductSchemaToken && isAllowlistedForProductId(rel)) continue;
+          hits.push(`${rel}: matched forbidden name hash (${h.slice(0, 12)})`);
           break;
         }
       }

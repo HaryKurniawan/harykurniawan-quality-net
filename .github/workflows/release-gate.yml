@@ -109,13 +109,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           STATE="failure"
-          if [ "${{ steps.eval.outputs.status }}" = "RELEASABLE" ] || [ "${{ steps.eval.outputs.status }}" = "RELEASABLE_STAGING_ONLY" ]; then
+          DESC="Release gate: ${{ steps.eval.outputs.status }}"
+          if [ "${{ steps.eval.outputs.status }}" = "RELEASABLE" ]; then
             STATE="success"
+          elif [ "${{ steps.eval.outputs.status }}" = "RELEASABLE_STAGING_ONLY" ]; then
+            STATE="success"
+            DESC="STAGING ONLY - PRODUCTION BLOCKED (OOS-01 smoke test required)"
           fi
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
             -f state="$STATE" \
             -f context="release-gate" \
-            -f description="Release gate: ${{ steps.eval.outputs.status }}"
+            -f description="$DESC"
 
       - name: Enforce release gate
         if: steps.eval.outputs.status == 'BLOCKED'

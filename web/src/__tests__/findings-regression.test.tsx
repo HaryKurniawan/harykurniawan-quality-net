@@ -29,6 +29,7 @@ describe("Phase 1 Findings — Web & Seam Regression Net", () => {
     expect(envExample).toContain("ws://localhost:3001");
     expect(apiTs).toContain("http://localhost:3001/api/v1");
     expect(apiTs).toContain("ws://localhost:3001");
+    expect(api.defaults.baseURL).toContain(":3001/api/v1");
   });
 
   it("F-04: ComparisonTable renders Required level from FitGap::Engine payload shape", () => {
