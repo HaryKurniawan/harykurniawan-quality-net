@@ -1,0 +1,104 @@
+name: Release Gate
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release-gate:
+    name: release-gate
+    needs: [ci]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Evaluate Release Gate & Write release-status.json
+        id: eval
+        env:
+          CI_RESULT: ${{ needs.ci.result }}
+          TAG_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const data = JSON.parse(fs.readFileSync("assessment/findings.json", "utf8"));
+          const findings = data.findings || [];
+
+          const openP0 = findings.filter((f) => f.severity === "P0" && f.status === "open");
+          const openP1 = findings.filter((f) => f.severity === "P1" && f.status === "open");
+          const openP2 = findings.filter((f) => f.severity === "P2" && f.status === "open");
+          const accepted = findings.filter((f) => f.status === "accepted_risk");
+
+          const ciOk = process.env.CI_RESULT === "success";
+          const releasable = ciOk && openP0.length === 0 && openP1.length === 0;
+          const status = releasable ? "RELEASABLE" : "BLOCKED";
+
+          const report = {
+            tag: process.env.TAG_NAME,
+            sha: process.env.COMMIT_SHA,
+            ci_result: process.env.CI_RESULT,
+            open_p0_count: openP0.length,
+            open_p1_count: openP1.length,
+            open_p2_count: openP2.length,
+            accepted_risk_count: accepted.length,
+            status,
+            evaluated_at: new Date().toISOString(),
+          };
+
+          fs.writeFileSync("release-status.json", JSON.stringify(report, null, 2));
+          console.log(JSON.stringify(report, null, 2));
+
+          const summary = [
+            `# Release Gate: **${status}**`,
+            "",
+            `- **Tag:** \`${report.tag}\``,
+            `- **Commit:** \`${report.sha}\``,
+            `- **CI Pipeline Result:** \`${report.ci_result}\``,
+            `- **Open P0 Blockers:** ${report.open_p0_count}`,
+            `- **Open P1 Majors:** ${report.open_p1_count}`,
+            `- **Accepted Risks:** ${report.accepted_risk_count}`,
+            "",
+            releasable
+              ? "> All automated quality-net checks passed and zero P0/P1 findings remain open."
+              : "> Release is BLOCKED because CI failed or open P0/P1 findings remain.",
+          ].join("\n");
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `status=${status}\n`);
+          EOF
+
+      - name: Upload release-status.json artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-status-${{ github.ref_name }}
+          path: release-status.json
+
+      - name: Publish release-gate commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          STATE="failure"
+          if [ "${{ steps.eval.outputs.status }}" = "RELEASABLE" ]; then
+            STATE="success"
+          fi
+          gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -f state="$STATE" \
+            -f context="release-gate" \
+            -f description="Release gate: ${{ steps.eval.outputs.status }}"
+
+      - name: Enforce release gate
+        if: steps.eval.outputs.status != 'RELEASABLE'
+        run: |
+          echo "Release gate BLOCKED."
+          exit 1

@@ -77,4 +77,13 @@ This runs:
 | `F-11` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `ccec5f5` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Fixed `skillTaxonomiesApi.get` response key to `skill` and added `L` prefix on `FitGapReportPage` |
 
 ## 6. Gate Demonstration PRs
-*(To be completed in Phase 4.)*
+
+1. **PR-BLOCKED (`#1`):** https://github.com/HaryKurniawan/harykurniawan-quality-net/pull/1
+   - Branch: `demo/pr-blocked-missing-dor`
+   - Change: Small UI accessibility tweak (`aria-label`) in `web/src/pages/assessments/AssessmentListPage.tsx` with **no linked spec** and **no test file**.
+   - Result: `DoR / DoD Gate` went **RED** (`FAILURE`) while code checks passed, proving the gate independently blocks unready PRs: https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46657505218/job/142677816343. Left open as evidence.
+
+2. **PR-PASSING (`#2`):** https://github.com/HaryKurniawan/harykurniawan-quality-net/pull/2
+   - Branch: `demo/pr-passing-vacancy-hint` (merged to `main` at `557b509`)
+   - Change: Linked spec [`docs/specs/vacancy-empty-hint.md`](../docs/specs/vacancy-empty-hint.md) with Given/When/Then AC & Design Plan + `VacancyListPage.tsx` update + `web/src/__tests__/vacancy-list.test.tsx`.
+   - Result: All 4 CI jobs (`DoR / DoD Gate`, `Hygiene & Dependency Audit`, `Web Tests & Build`, `API RSpec Suite`) went **GREEN**: https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46657748222.
