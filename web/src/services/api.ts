@@ -27,7 +27,9 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    if (error.response?.status === 401 || error.response?.status === 403) {
+    const reqUrl = error.config?.url ?? "";
+    const isAuthEndpoint = reqUrl.includes("/auth/login");
+    if ((error.response?.status === 401 || error.response?.status === 403) && !isAuthEndpoint) {
       clearToken();
       window.location.href = "/login";
     }
