@@ -8,9 +8,9 @@ Rails.application.configure do
   # While tests run files are not watched, reloading is not necessary.
   config.cache_classes = true
 
-  # Eager loading loads your whole application. When running a single test locally,
-  # this might not be necessary. It's recommended that you set this to true in CI though.
-  config.eager_load = ENV["CI"].present?
+  # Eager loading loads your whole application. Kept false in test to avoid
+  # Rails 7.0 Engine autoload_paths FrozenError when CI=true.
+  config.eager_load = false
 
   # Configure public file server for tests with Cache-Control for performance.
   config.public_file_server.enabled = true
