@@ -39,7 +39,7 @@ export default function AssessmentEditPage() {
   const [removedSkillIds, setRemovedSkillIds] = useState<number[]>([]);
 
   const form = useForm<AssessmentFormValues>({
-    defaultValues: { name: "", time_limit_min: 45, skills: [] },
+    defaultValues: { name: "", time_limit_min: 45, language: "en", skills: [] },
   });
 
   const { register, handleSubmit, control, setValue, getValues, reset, formState: { errors } } = form;
@@ -51,7 +51,7 @@ export default function AssessmentEditPage() {
       .then((res) => {
         const a = res.data.assessment;
         setRemovedSkillIds([]);
-        reset({ name: a.name, time_limit_min: a.time_limit_min, skills: a.skills });
+        reset({ name: a.name, time_limit_min: a.time_limit_min, language: a.language ?? "en", skills: a.skills });
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -87,6 +87,7 @@ export default function AssessmentEditPage() {
       await assessmentsApi.update(Number(id), {
         name: data.name,
         time_limit_min: data.time_limit_min,
+        language: data.language,
         assessment_skills_attributes: [
           ...data.skills.map((s, i) => ({ ...s, display_order: i })),
           ...removedSkillIds.map((skillId) => ({ id: skillId, _destroy: true })),
@@ -139,6 +140,20 @@ export default function AssessmentEditPage() {
               {TIME_LIMIT_OPTIONS.map((min) => (
                 <SelectItem key={min} value={String(min)}>{min} min</SelectItem>
               ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label>Interview language</Label>
+          <Select
+            value={form.watch("language") ?? "en"}
+            onValueChange={(v) => setValue("language", v as "en" | "id")}
+          >
+            <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="en">English</SelectItem>
+              <SelectItem value="id">Indonesian</SelectItem>
             </SelectContent>
           </Select>
         </div>
