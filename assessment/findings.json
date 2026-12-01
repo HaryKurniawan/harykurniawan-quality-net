@@ -1,0 +1,134 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "P0",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "Default local API port mismatch (3001 vs 3000) and invite_url targets API host instead of Web",
+      "status": "open",
+      "owner": "platform-engineering",
+      "check_id": "CHK-CONTRACT-01"
+    },
+    {
+      "id": "F-02",
+      "severity": "P0",
+      "category": "BUILT WRONG",
+      "area": "api",
+      "title": "Cross-tenant IDOR on Portfolio, PortfolioSkill, and FitGapReport endpoints",
+      "status": "open",
+      "owner": "api-engineering",
+      "check_id": "CHK-API-01"
+    },
+    {
+      "id": "F-03",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "api",
+      "title": "Unknown or spoofed tenant scheme silently falls back to default organization (id=0)",
+      "status": "open",
+      "owner": "api-engineering",
+      "check_id": "CHK-API-02"
+    },
+    {
+      "id": "F-04",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "FitGapReport/ComparisonTable field mismatch (expected_level vs required_level, missing is_override)",
+      "status": "open",
+      "owner": "fullstack-engineering",
+      "check_id": "CHK-SEAM-01"
+    },
+    {
+      "id": "F-05",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "SkillPicker hardcodes skill_id: undefined, dropping taxonomy linkage on assessments and vacancies",
+      "status": "open",
+      "owner": "web-engineering",
+      "check_id": "CHK-SEAM-02"
+    },
+    {
+      "id": "F-06",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "Removing existing skills in AssessmentEditPage/VacancyEditPage omits _destroy: true so skills persist in DB",
+      "status": "open",
+      "owner": "web-engineering",
+      "check_id": "CHK-SEAM-03"
+    },
+    {
+      "id": "F-07",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "web",
+      "title": "LevelRadio uses non-unique DOM IDs (level-1..5), causing multi-skill label clicks to mutate first skill",
+      "status": "open",
+      "owner": "web-engineering",
+      "check_id": "CHK-WEB-01"
+    },
+    {
+      "id": "F-08",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "401/403 Axios interceptor hard-reloads /login on failed login, and SignupPage targets missing /signup route",
+      "status": "open",
+      "owner": "web-engineering",
+      "check_id": "CHK-WEB-02"
+    },
+    {
+      "id": "F-09",
+      "severity": "P1",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "AssessmentsController returns system_prompt_generated: true synchronously while worker is async; Edit omits language",
+      "status": "open",
+      "owner": "fullstack-engineering",
+      "check_id": "CHK-API-03"
+    },
+    {
+      "id": "F-10",
+      "severity": "P2",
+      "category": "BUILT WRONG",
+      "area": "api",
+      "title": "cors.rb crashes on boot when ALLOWED_ORIGINS is unset; login falls back to arbitrary first org",
+      "status": "open",
+      "owner": "api-engineering",
+      "check_id": "CHK-API-04"
+    },
+    {
+      "id": "F-11",
+      "severity": "P2",
+      "category": "BUILT WRONG",
+      "area": "seam",
+      "title": "skillTaxonomiesApi.get expects skill_taxonomy key while API returns skill; FitGapReportPage omits L prefix",
+      "status": "open",
+      "owner": "web-engineering",
+      "check_id": "CHK-SEAM-04"
+    },
+    {
+      "id": "F-12",
+      "severity": "P1",
+      "category": "MISSING INPUT (no PRD/AC/design plan)",
+      "area": "api/web",
+      "title": "No PRD, Acceptance Criteria, Design Plan, or automated tests exist in the repository",
+      "status": "open",
+      "owner": "product-and-engineering",
+      "check_id": "dor-gate"
+    },
+    {
+      "id": "F-13",
+      "severity": "P2",
+      "category": "BUILT WRONG",
+      "area": "api/web",
+      "title": "Windows local API runtime unsupported (Puma fork/missing Ruby) and README contained untrusted external URL",
+      "status": "accepted_risk",
+      "owner": "platform-engineering",
+      "check_id": "ci-linux-runtime"
+    }
+  ]
+}
