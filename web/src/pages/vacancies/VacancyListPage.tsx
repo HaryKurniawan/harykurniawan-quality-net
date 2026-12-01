@@ -41,7 +41,8 @@ export default function VacancyListPage() {
         </div>
       ) : vacancies.length === 0 ? (
         <div className="border rounded-lg p-12 text-center text-sm text-muted-foreground">
-          <p className="mb-3">No vacancies yet.</p>
+          <p className="mb-1 font-medium text-foreground">No vacancies yet.</p>
+          <p className="mb-4 text-xs">Create a vacancy to run Fit/Gap comparisons against candidate portfolios.</p>
           <Button variant="outline" onClick={() => navigate("/vacancies/new")}>
             <Plus className="h-4 w-4 mr-1.5" /> Create your first vacancy
           </Button>
