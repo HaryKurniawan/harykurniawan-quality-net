@@ -31,7 +31,7 @@ module Api
 
         if assessment.save
           SystemPromptGeneratorWorker.perform_async(assessment.id)
-          json_response({ assessment:, system_prompt_generated: true }, :created)
+          json_response({ assessment:, system_prompt_generated: assessment.system_prompt.present? }, :created)
         else
           json_error(assessment.errors.full_messages.first, :unprocessable_entity)
         end
@@ -41,7 +41,7 @@ module Api
       def update
         if @assessment.update(assessment_params)
           SystemPromptGeneratorWorker.perform_async(@assessment.id)
-          json_response({ assessment: assessment_with_skills_json(@assessment), system_prompt_generated: true })
+          json_response({ assessment: assessment_with_skills_json(@assessment), system_prompt_generated: @assessment.system_prompt.present? })
         else
           json_error(@assessment.errors.full_messages.first, :unprocessable_entity)
         end
