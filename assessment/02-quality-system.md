@@ -49,7 +49,32 @@ This runs:
 ---
 
 ## 5. Red-to-Green Proof
-*(To be completed after Phase 2.C RED run and Phase 3 GREEN fixes.)*
+
+**RED Run (before any defect fixes):**
+- URL: https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079 (commit `9d79a82`)
+- `Web Tests & Build`: **RED** — 7/7 tests failed (`F-01`, `F-04`, `F-05`, `F-06`, `F-07`, `F-08`, `F-11`).
+- `API RSpec Suite`: **RED** — 8 examples, 6 failures (`F-01`, `F-02`, `F-03`, `F-04`, `F-09`, `F-10` failed; 2 core invariant tests passed).
+- `Hygiene & Dependency Audit`: **GREEN** (0 secrets/company names, 0 high/critical CVEs).
+
+**GREEN Run (after root-cause fixes only, zero weakened/skipped assertions):**
+- URL: https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087 (commit `df11080`)
+- `API RSpec Suite`: **GREEN** (8/8 examples passed in 41s against PostgreSQL 16 + Redis 7).
+- `Web Tests & Build`: **GREEN** (7/7 Vitest tests + `tsc && vite build` passed in 22s).
+- `Hygiene & Dependency Audit`: **GREEN** (13s).
+
+| Finding | Red Run | Fix Commit | Green Run | What Changed |
+|---|---|---|---|---|
+| `F-01` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `c2eba2e` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Aligned `web/.env.example` & `api.ts` to `:3001`; `Session#invite_url` uses `WEB_BASE_URL` (`:5173`) |
+| `F-02` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `0d2ce68` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Scoped `Portfolio` and `PortfolioSkill` lookups through `Session.all` (`TenantScoped`) |
+| `F-03` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `31b7843` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Removed `default_organization` fallback in `Organization.identify` |
+| `F-04` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `f444417` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Added `required_level` & `is_override` in `FitGap::Engine` and fallback in `ComparisonTable`/`PdfGenerator` |
+| `F-05` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `d08e4c7` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Preserved string `skill_id` in `SkillPicker` and fixed `types/index.ts` |
+| `F-06` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `3d1e44a` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Tracked removed persisted skill IDs and sent `{ id, _destroy: true }` on save |
+| `F-07` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `ffba1dc` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Scoped `LevelRadio` input IDs with `React.useId()` |
+| `F-08` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `de46390` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Excluded `/auth/login` from 401 hard-redirect in `api.ts` |
+| `F-09` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `20a1520` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Returned actual `system_prompt.present?` and wired `language` in `AssessmentEditPage` |
+| `F-10` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `82677ba` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Added safe `ALLOWED_ORIGINS` default in `cors.rb` and excluded `id=0` from login fallback |
+| `F-11` | [46643901079](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46643901079) | `ccec5f5` | [46656990087](https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087) | Fixed `skillTaxonomiesApi.get` response key to `skill` and added `L` prefix on `FitGapReportPage` |
 
 ## 6. Gate Demonstration PRs
 *(To be completed in Phase 4.)*

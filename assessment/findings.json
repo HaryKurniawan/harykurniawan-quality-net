@@ -6,9 +6,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "Default local API port mismatch (3001 vs 3000) and invite_url targets API host instead of Web",
-      "status": "open",
+      "status": "fixed",
       "owner": "platform-engineering",
-      "check_id": "CHK-CONTRACT-01"
+      "check_id": "CHK-CONTRACT-01",
+      "fix_commit": "c2eba2e"
     },
     {
       "id": "F-02",
@@ -16,9 +17,10 @@
       "category": "BUILT WRONG",
       "area": "api",
       "title": "Cross-tenant IDOR on Portfolio, PortfolioSkill, and FitGapReport endpoints",
-      "status": "open",
+      "status": "fixed",
       "owner": "api-engineering",
-      "check_id": "CHK-API-01"
+      "check_id": "CHK-API-01",
+      "fix_commit": "0d2ce68"
     },
     {
       "id": "F-03",
@@ -26,9 +28,10 @@
       "category": "BUILT WRONG",
       "area": "api",
       "title": "Unknown or spoofed tenant scheme silently falls back to default organization (id=0)",
-      "status": "open",
+      "status": "fixed",
       "owner": "api-engineering",
-      "check_id": "CHK-API-02"
+      "check_id": "CHK-API-02",
+      "fix_commit": "31b7843"
     },
     {
       "id": "F-04",
@@ -36,9 +39,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "FitGapReport/ComparisonTable field mismatch (expected_level vs required_level, missing is_override)",
-      "status": "open",
+      "status": "fixed",
       "owner": "fullstack-engineering",
-      "check_id": "CHK-SEAM-01"
+      "check_id": "CHK-SEAM-01",
+      "fix_commit": "f444417"
     },
     {
       "id": "F-05",
@@ -46,9 +50,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "SkillPicker hardcodes skill_id: undefined, dropping taxonomy linkage on assessments and vacancies",
-      "status": "open",
+      "status": "fixed",
       "owner": "web-engineering",
-      "check_id": "CHK-SEAM-02"
+      "check_id": "CHK-SEAM-02",
+      "fix_commit": "d08e4c7"
     },
     {
       "id": "F-06",
@@ -56,9 +61,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "Removing existing skills in AssessmentEditPage/VacancyEditPage omits _destroy: true so skills persist in DB",
-      "status": "open",
+      "status": "fixed",
       "owner": "web-engineering",
-      "check_id": "CHK-SEAM-03"
+      "check_id": "CHK-SEAM-03",
+      "fix_commit": "3d1e44a"
     },
     {
       "id": "F-07",
@@ -66,9 +72,10 @@
       "category": "BUILT WRONG",
       "area": "web",
       "title": "LevelRadio uses non-unique DOM IDs (level-1..5), causing multi-skill label clicks to mutate first skill",
-      "status": "open",
+      "status": "fixed",
       "owner": "web-engineering",
-      "check_id": "CHK-WEB-01"
+      "check_id": "CHK-WEB-01",
+      "fix_commit": "ffba1dc"
     },
     {
       "id": "F-08",
@@ -76,9 +83,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "401/403 Axios interceptor hard-reloads /login on failed login, and SignupPage targets missing /signup route",
-      "status": "open",
+      "status": "fixed",
       "owner": "web-engineering",
-      "check_id": "CHK-WEB-02"
+      "check_id": "CHK-WEB-02",
+      "fix_commit": "de46390"
     },
     {
       "id": "F-09",
@@ -86,9 +94,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "AssessmentsController returns system_prompt_generated: true synchronously while worker is async; Edit omits language",
-      "status": "open",
+      "status": "fixed",
       "owner": "fullstack-engineering",
-      "check_id": "CHK-API-03"
+      "check_id": "CHK-API-03",
+      "fix_commit": "20a1520"
     },
     {
       "id": "F-10",
@@ -96,9 +105,10 @@
       "category": "BUILT WRONG",
       "area": "api",
       "title": "cors.rb crashes on boot when ALLOWED_ORIGINS is unset; login falls back to arbitrary first org",
-      "status": "open",
+      "status": "fixed",
       "owner": "api-engineering",
-      "check_id": "CHK-API-04"
+      "check_id": "CHK-API-04",
+      "fix_commit": "82677ba"
     },
     {
       "id": "F-11",
@@ -106,9 +116,10 @@
       "category": "BUILT WRONG",
       "area": "seam",
       "title": "skillTaxonomiesApi.get expects skill_taxonomy key while API returns skill; FitGapReportPage omits L prefix",
-      "status": "open",
+      "status": "fixed",
       "owner": "web-engineering",
-      "check_id": "CHK-SEAM-04"
+      "check_id": "CHK-SEAM-04",
+      "fix_commit": "ccec5f5"
     },
     {
       "id": "F-12",
@@ -116,9 +127,10 @@
       "category": "MISSING INPUT (no PRD/AC/design plan)",
       "area": "api/web",
       "title": "No PRD, Acceptance Criteria, Design Plan, or automated tests exist in the repository",
-      "status": "open",
+      "status": "fixed",
       "owner": "product-and-engineering",
-      "check_id": "dor-gate"
+      "check_id": "dor-gate",
+      "fix_commit": "56200b6"
     },
     {
       "id": "F-13",
