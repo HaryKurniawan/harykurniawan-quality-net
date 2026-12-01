@@ -1,0 +1,116 @@
+name: Quality Net CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+jobs:
+  dor-gate:
+    name: DoR / DoD Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run DoR gate unit tests
+        run: node --test tools/dor-gate.test.mjs
+      - name: Evaluate PR Definition of Ready/Done
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: node tools/dor-gate.mjs
+
+  hygiene-and-audit:
+    name: Hygiene & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run DoR gate unit tests
+        run: node --test tools/dor-gate.test.mjs
+      - name: Run confidentiality & secrets scan
+        run: node tools/hygiene-check.mjs
+      - name: Web npm audit (high+)
+        working-directory: web
+        run: npm ci --ignore-scripts && npm audit --audit-level=high
+
+  web-test-and-build:
+    name: Web Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+      - name: Run Vitest regression suite
+        working-directory: web
+        run: npm test
+      - name: Typecheck and Vite build
+        working-directory: web
+        run: npm run build
+
+  api-test:
+    name: API RSpec Suite
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: platform_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      RAILS_ENV: test
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: platform_test
+      DB_USERNAME: postgres
+      DB_PASSWORD: password
+      REDIS_URL: redis://localhost:6379/1
+      SECRET_KEY_BASE: test_secret_key_base_for_ci_only_not_prod
+      ALLOWED_ORIGINS: http://localhost:5173
+      GEMINI_API_KEY: test-dummy-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.2"
+          working-directory: api
+          bundler-cache: true
+      - name: Prepare test database
+        working-directory: api
+        run: |
+          bundle exec rails db:migrate
+      - name: Run RSpec suite
+        working-directory: api
+        run: bundle exec rspec --format documentation
