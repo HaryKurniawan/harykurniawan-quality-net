@@ -36,22 +36,37 @@ jobs:
           const findings = data.findings || [];
 
           const openP0 = findings.filter((f) => f.severity === "P0" && f.status === "open");
+          const acceptedP0 = findings.filter((f) => f.severity === "P0" && f.status === "accepted_risk");
           const openP1 = findings.filter((f) => f.severity === "P1" && f.status === "open");
-          const openP2 = findings.filter((f) => f.severity === "P2" && f.status === "open");
-          const accepted = findings.filter((f) => f.status === "accepted_risk");
+          const acceptedP1 = findings.filter((f) => f.severity === "P1" && f.status === "accepted_risk");
+          const acceptedAll = findings.filter((f) => f.status === "accepted_risk");
+          const missingOwner = acceptedAll.filter((f) => !f.owner || !f.owner.trim());
+          const stagingOnly = acceptedP1.some((f) => f.scope === "staging_only_prod_blocked");
 
           const ciOk = process.env.CI_RESULT === "success";
-          const releasable = ciOk && openP0.length === 0 && openP1.length === 0;
-          const status = releasable ? "RELEASABLE" : "BLOCKED";
+          const blocked =
+            !ciOk ||
+            openP0.length > 0 ||
+            acceptedP0.length > 0 ||
+            openP1.length > 0 ||
+            missingOwner.length > 0;
+
+          const status = blocked
+            ? "BLOCKED"
+            : stagingOnly
+            ? "RELEASABLE_STAGING_ONLY"
+            : "RELEASABLE";
 
           const report = {
             tag: process.env.TAG_NAME,
             sha: process.env.COMMIT_SHA,
             ci_result: process.env.CI_RESULT,
             open_p0_count: openP0.length,
+            accepted_p0_count: acceptedP0.length,
             open_p1_count: openP1.length,
-            open_p2_count: openP2.length,
-            accepted_risk_count: accepted.length,
+            accepted_p1_count: acceptedP1.length,
+            accepted_risk_count: acceptedAll.length,
+            missing_owner_count: missingOwner.length,
             status,
             evaluated_at: new Date().toISOString(),
           };
@@ -59,19 +74,24 @@ jobs:
           fs.writeFileSync("release-status.json", JSON.stringify(report, null, 2));
           console.log(JSON.stringify(report, null, 2));
 
+          const note =
+            status === "RELEASABLE"
+              ? "> All automated checks passed and zero P0/P1 findings remain."
+              : status === "RELEASABLE_STAGING_ONLY"
+              ? "> **STAGING / UAT ONLY — PRODUCTION BLOCKED:** Automated checks passed, but P1 staging-only accepted risk (`OOS-01`) requires a live staging smoke test + Tech Lead sign-off before production deployment."
+              : "> Release is **BLOCKED** (CI failed, open P0/P1 remains, P0 accepted_risk attempted, or accepted_risk missing named owner).";
+
           const summary = [
             `# Release Gate: **${status}**`,
             "",
             `- **Tag:** \`${report.tag}\``,
             `- **Commit:** \`${report.sha}\``,
             `- **CI Pipeline Result:** \`${report.ci_result}\``,
-            `- **Open P0 Blockers:** ${report.open_p0_count}`,
-            `- **Open P1 Majors:** ${report.open_p1_count}`,
-            `- **Accepted Risks:** ${report.accepted_risk_count}`,
+            `- **Open P0 / Accepted P0:** ${report.open_p0_count} / ${report.accepted_p0_count}`,
+            `- **Open P1 / Accepted P1:** ${report.open_p1_count} / ${report.accepted_p1_count}`,
+            `- **Accepted Risks (total):** ${report.accepted_risk_count}`,
             "",
-            releasable
-              ? "> All automated quality-net checks passed and zero P0/P1 findings remain open."
-              : "> Release is BLOCKED because CI failed or open P0/P1 findings remain.",
+            note,
           ].join("\n");
 
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
@@ -89,7 +109,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           STATE="failure"
-          if [ "${{ steps.eval.outputs.status }}" = "RELEASABLE" ]; then
+          if [ "${{ steps.eval.outputs.status }}" = "RELEASABLE" ] || [ "${{ steps.eval.outputs.status }}" = "RELEASABLE_STAGING_ONLY" ]; then
             STATE="success"
           fi
           gh api "repos/${{ github.repository }}/statuses/${{ github.sha }}" \
@@ -98,7 +118,7 @@ jobs:
             -f description="Release gate: ${{ steps.eval.outputs.status }}"
 
       - name: Enforce release gate
-        if: steps.eval.outputs.status != 'RELEASABLE'
+        if: steps.eval.outputs.status == 'BLOCKED'
         run: |
           echo "Release gate BLOCKED."
           exit 1

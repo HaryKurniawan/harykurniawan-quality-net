@@ -1,7 +1,7 @@
 # Release Decision — `v1.0.0`
 
 ## Recommendation
-**SHIP-WITH-ACCEPTED-RISK (`RELEASABLE` for Staging / UAT; Production Go-Live gated on `OOS-01` Staging Smoke Test)**
+**SHIP-WITH-ACCEPTED-RISK (`RELEASABLE_STAGING_ONLY`; Production Go-Live BLOCKED until `OOS-01` Staging Smoke Test passes)**
 
 ## What the Release Gate Checked
 Triggered by tag `v1.0.0` via `.github/workflows/release-gate.yml`:
@@ -34,4 +34,4 @@ Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture 
 | ID | Severity | Description | Mitigation & Exit Condition | Named Owner |
 |---|---|---|---|---|
 | **F-13** | P2 (`ENVIRONMENT / TOOLING`) | Native Windows local execution of `api/` is unsupported (`puma.rb` uses process forking and local Windows hosts may lack Ruby 3.3.2 / Redis). | Run `api/` via Linux/WSL/Docker; every commit and tag is verified in Linux CI (`ubuntu-24.04` + PostgreSQL 16 + Redis 7). | Hary Kurniawan (Quality & Release Owner) |
-| **OOS-01** | Info (Pre-Prod Gate) | Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture are stubbed in headless CI. | **Mandatory Go-Live Condition:** Execute 1 live end-to-end interview smoke test in staging with real `GEMINI_API_KEY` and Chrome mic/speaker before enabling production traffic. | Hary Kurniawan (Quality & Release Owner) + Tech Lead (Staging Sign-off) |
+| **OOS-01** | **P1** (Staging Accepted Risk / Prod Blocked) | Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture are stubbed in headless CI. | **Mandatory Go-Live Condition:** Execute 1 live end-to-end interview smoke test in staging with real `GEMINI_API_KEY` and Chrome mic/speaker before enabling production traffic. | Hary Kurniawan (Quality & Release Owner) + Tech Lead (Staging Sign-off) |

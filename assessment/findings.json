@@ -7,9 +7,8 @@
       "area": "seam",
       "title": "Default local API port mismatch (3001 vs 3000) and invite_url targets API host instead of Web",
       "status": "fixed",
-      "owner": "platform-engineering",
-      "check_id": "CHK-CONTRACT-01",
-      "fix_commit": "c2eba2e"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-CONTRACT-01"
     },
     {
       "id": "F-02",
@@ -19,8 +18,7 @@
       "title": "Cross-tenant IDOR on Portfolio, PortfolioSkill, and FitGapReport endpoints",
       "status": "fixed",
       "owner": "Hary Kurniawan (Quality & Release Owner)",
-      "check_id": "CHK-API-01",
-      "fix_commit": "0d2ce68"
+      "check_id": "CHK-API-01"
     },
     {
       "id": "F-03",
@@ -29,9 +27,8 @@
       "area": "api",
       "title": "Unknown or spoofed tenant scheme silently falls back to default organization (id=0)",
       "status": "fixed",
-      "owner": "api-engineering",
-      "check_id": "CHK-API-02",
-      "fix_commit": "31b7843"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-API-02"
     },
     {
       "id": "F-04",
@@ -40,9 +37,8 @@
       "area": "seam",
       "title": "FitGapReport/ComparisonTable field mismatch (expected_level vs required_level, missing is_override)",
       "status": "fixed",
-      "owner": "fullstack-engineering",
-      "check_id": "CHK-SEAM-01",
-      "fix_commit": "f444417"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-SEAM-01"
     },
     {
       "id": "F-05",
@@ -51,9 +47,8 @@
       "area": "seam",
       "title": "SkillPicker hardcodes skill_id: undefined, dropping taxonomy linkage on assessments and vacancies",
       "status": "fixed",
-      "owner": "web-engineering",
-      "check_id": "CHK-SEAM-02",
-      "fix_commit": "d08e4c7"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-SEAM-02"
     },
     {
       "id": "F-06",
@@ -62,9 +57,8 @@
       "area": "seam",
       "title": "Removing existing skills in AssessmentEditPage/VacancyEditPage omits _destroy: true so skills persist in DB",
       "status": "fixed",
-      "owner": "web-engineering",
-      "check_id": "CHK-SEAM-03",
-      "fix_commit": "3d1e44a"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-SEAM-03"
     },
     {
       "id": "F-07",
@@ -73,9 +67,8 @@
       "area": "web",
       "title": "LevelRadio uses non-unique DOM IDs (level-1..5), causing multi-skill label clicks to mutate first skill",
       "status": "fixed",
-      "owner": "web-engineering",
-      "check_id": "CHK-WEB-01",
-      "fix_commit": "ffba1dc"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-WEB-01"
     },
     {
       "id": "F-08",
@@ -84,9 +77,8 @@
       "area": "seam",
       "title": "401/403 Axios interceptor hard-reloads /login on failed login, and SignupPage targets missing /signup route",
       "status": "fixed",
-      "owner": "web-engineering",
-      "check_id": "CHK-WEB-02",
-      "fix_commit": "de46390"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-WEB-02"
     },
     {
       "id": "F-09",
@@ -95,9 +87,8 @@
       "area": "seam",
       "title": "AssessmentsController returns system_prompt_generated: true synchronously while worker is async; Edit omits language",
       "status": "fixed",
-      "owner": "fullstack-engineering",
-      "check_id": "CHK-API-03",
-      "fix_commit": "20a1520"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-API-03"
     },
     {
       "id": "F-10",
@@ -106,9 +97,8 @@
       "area": "api",
       "title": "cors.rb crashes on boot when ALLOWED_ORIGINS is unset; login falls back to arbitrary first org",
       "status": "fixed",
-      "owner": "api-engineering",
-      "check_id": "CHK-API-04",
-      "fix_commit": "82677ba"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-API-04"
     },
     {
       "id": "F-11",
@@ -117,27 +107,65 @@
       "area": "seam",
       "title": "skillTaxonomiesApi.get expects skill_taxonomy key while API returns skill; FitGapReportPage omits L prefix",
       "status": "fixed",
-      "owner": "web-engineering",
-      "check_id": "CHK-SEAM-04",
-      "fix_commit": "ccec5f5"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "CHK-SEAM-04"
     },
     {
-      "id": "F-12",
+      "id": "F-12A",
       "severity": "P1",
       "category": "MISSING INPUT (no PRD/AC/design plan)",
       "area": "api/web",
-      "title": "No PRD, Acceptance Criteria, Design Plan, or automated tests exist in the repository",
+      "title": "Authentication & Multi-tenancy lacks PRD, Acceptance Criteria, and Design Plan",
       "status": "fixed",
-      "owner": "product-and-engineering",
-      "check_id": "dor-gate",
-      "fix_commit": "56200b6"
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "dor-gate"
+    },
+    {
+      "id": "F-12B",
+      "severity": "P1",
+      "category": "MISSING INPUT (no PRD/AC/design plan)",
+      "area": "api/web",
+      "title": "Assessment CRUD & Prompt Compilation lacks PRD, Acceptance Criteria, and Design Plan",
+      "status": "fixed",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "dor-gate"
+    },
+    {
+      "id": "F-12C",
+      "severity": "P1",
+      "category": "MISSING INPUT (no PRD/AC/design plan)",
+      "area": "api/web",
+      "title": "Live Audio Interview & Coverage State Machine lacks PRD, Acceptance Criteria, and Design Plan",
+      "status": "fixed",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "dor-gate"
+    },
+    {
+      "id": "F-12D",
+      "severity": "P1",
+      "category": "MISSING INPUT (no PRD/AC/design plan)",
+      "area": "api/web",
+      "title": "Portfolio Generation & Assessor Overrides lacks PRD, Acceptance Criteria, and Design Plan",
+      "status": "fixed",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "dor-gate"
+    },
+    {
+      "id": "F-12E",
+      "severity": "P1",
+      "category": "MISSING INPUT (no PRD/AC/design plan)",
+      "area": "api/web",
+      "title": "Vacancy & Fit/Gap Comparison + Export lacks PRD, Acceptance Criteria, and Design Plan",
+      "status": "fixed",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
+      "check_id": "dor-gate"
     },
     {
       "id": "F-13",
       "severity": "P2",
       "category": "ENVIRONMENT / TOOLING",
       "area": "api/web",
-      "title": "Windows local API runtime unsupported (Puma fork/missing Ruby) and README contained untrusted external URL",
+      "title": "Native Windows local API runtime unsupported (Puma fork + missing Ruby/Redis); verified in Linux CI",
       "status": "accepted_risk",
       "owner": "Hary Kurniawan (Quality & Release Owner)",
       "check_id": "ci-linux-runtime"

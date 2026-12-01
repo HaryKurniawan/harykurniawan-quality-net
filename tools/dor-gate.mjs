@@ -28,8 +28,7 @@ export function isExemptChange(changedFiles) {
     return (
       f.startsWith("assessment/") ||
       f.startsWith("docs/") ||
-      f.startsWith(".github/") ||
-      f.endsWith(".md")
+      (!f.startsWith(".github/") && f.endsWith(".md"))
     );
   });
 }
