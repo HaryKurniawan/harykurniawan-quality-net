@@ -29,7 +29,7 @@ This runs:
 |---|---|---|
 | `dor-gate` (`tools/dor-gate.mjs`) | Ensures every code PR links a real `docs/specs/<feature>.md` with `Spec / PRD`, Given/When/Then `Acceptance Criteria`, `Design Plan`, Risk/Rollback note, and at least one test file change. | Docs-only/assessment/CI-config-only PRs (`assessment/**`, `docs/**`, `.github/**`, `*.md`) are explicitly exempted. Does not judge prose quality beyond structure/placeholder checks. |
 | `dor-gate.test.mjs` | Verifies the gate itself rejects missing spec/tests and accepts valid/exempt PRs. | GitHub API / live PR event payload parsing (covered by PR demo in Phase 4). |
-| `hygiene-and-audit` | Blocks accidental commits of `.env`/credential files, API keys/tokens, company/upstream names, and high/critical npm CVEs. | Ruby `bundler-audit` (not included in initial net); historical commits are verified separately. |
+| `hygiene-and-audit` | Blocks accidental commits of `.env`/credential files, API keys/tokens, company/upstream names, and high/critical npm CVEs. | Ruby `bundler-audit` for `api/Gemfile.lock` is a known gap not yet included in CI (only `web` `npm audit` runs automatically); historical commits are verified via `git log -p`. |
 | `web-test-and-build` (Vitest + `tsc` + `vite build`) | Protects TypeScript compilation, bundle integrity, and `F-01`, `F-04`, `F-05`, `F-06`, `F-07`, `F-08`, `F-11` UI/seam contracts. | Real browser WebRTC/`AudioWorklet` capture, CSS layout regressions, live WebSocket streaming. |
 | `api-test` (RSpec + PG16 + Redis7) | Protects multi-tenant isolation (`F-02`), fail-closed tenant resolution (`F-03`), invite URL contract (`F-01`), async prompt status (`F-09`), `FitGap::Engine` persistence (`F-04`), `Coverage::StateEngine` probe gate, and `Sessions::EndHandler` DB state. | Live Google Gemini Live/REST API calls (stubbed deterministically), Sidekiq worker concurrency under load, Kubernetes manifests. |
 
@@ -45,6 +45,19 @@ This runs:
 ## 4. Assumptions
 - `api/` tests require PostgreSQL 16 (`pgcrypto` + `plpgsql` + `ai_interview` schema) and Redis 7, provided as service containers in GitHub Actions.
 - `Gemini::HttpClient` is stubbed in unit/service tests (`R10` — no live external credentials).
+- Docs-only, `/assessment`, and `.github/` config-only PRs are exempted from `dor-gate`'s test-file requirement because they do not alter runtime `api/` or `web/` code.
+
+## 4.1 Bidirectional Traceability Matrix (G3)
+
+| Spec / Requirement / Finding | Direction | Automated Test / Gate |
+|---|---|---|
+| `docs/specs/vacancy-empty-hint.md` (AC: empty state renders Fit/Gap guidance) | Spec &harr; Test | `web/src/__tests__/vacancy-list.test.tsx` (`VacancyListPage`) |
+| `F-01` (Port 3001 + `invite_url` Web host) | Finding &harr; Test | `web/src/__tests__/findings-regression.test.tsx` (`F-01`) &amp; `api/spec/requests/assessments_and_sessions_spec.rb` (`F-01`) |
+| `F-02`, `F-03` (Tenant isolation + fail-closed `Organization.identify`) | Finding &harr; Test | `api/spec/requests/tenant_isolation_spec.rb` (`F-02`, `F-03`) |
+| `F-04` (`FitGap::Engine` `required_level` + `is_override` &harr; `ComparisonTable`) | Finding &harr; Test | `api/spec/services/fit_gap_engine_spec.rb` (`F-04`) &amp; `web/src/__tests__/findings-regression.test.tsx` (`F-04`) |
+| `F-05`, `F-06`, `F-07`, `F-08`, `F-11` (UI/Seam contracts) | Finding &harr; Test | `web/src/__tests__/findings-regression.test.tsx` (`F-05`–`F-08`, `F-11`) |
+| `F-09`, `F-10` + `StateEngine` / `EndHandler` invariants | Finding &harr; Test | `api/spec/requests/assessments_and_sessions_spec.rb` |
+| `F-12` (Enforced DoR/DoD inputs on PRs) | Finding &harr; Gate | `tools/dor-gate.mjs` + `tools/dor-gate.test.mjs` (3 fixtures) |
 
 ---
 

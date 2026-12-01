@@ -13,12 +13,12 @@
     },
     {
       "id": "F-02",
-      "severity": "P0",
+      "severity": "P1",
       "category": "BUILT WRONG",
       "area": "api",
       "title": "Cross-tenant IDOR on Portfolio, PortfolioSkill, and FitGapReport endpoints",
       "status": "fixed",
-      "owner": "api-engineering",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
       "check_id": "CHK-API-01",
       "fix_commit": "0d2ce68"
     },
@@ -135,11 +135,11 @@
     {
       "id": "F-13",
       "severity": "P2",
-      "category": "BUILT WRONG",
+      "category": "ENVIRONMENT / TOOLING",
       "area": "api/web",
       "title": "Windows local API runtime unsupported (Puma fork/missing Ruby) and README contained untrusted external URL",
       "status": "accepted_risk",
-      "owner": "platform-engineering",
+      "owner": "Hary Kurniawan (Quality & Release Owner)",
       "check_id": "ci-linux-runtime"
     }
   ]

@@ -21,3 +21,7 @@ This log records where initial assumptions or attempts during the case study wer
 5. **Duplicate Edit Caught During `AssessmentEditPage.tsx` Patch (`F-09`):**
    - *Initial attempt:* Used `<Separator />` as the edit target in `AssessmentEditPage.tsx`, which matched twice and inserted two language `<Select>` blocks.
    - *Correction:* Observed the tool output (`Made 2 replacements`), inspected lines 140–210, and removed the duplicate block before committing.
+
+6. **Severity Calibration of `F-02` (Cross-Tenant IDOR) from P0 to P1:**
+   - *Initial attempt:* Ranked `F-02` as P0 alongside `F-01` because cross-tenant IDOR is a critical security issue.
+   - *Correction:* Re-checked against the brief's strict top-down severity rule (*P0 = "objective cannot be achieved at all, no workaround; main function broken"*; *P1 = "looks like it works, but data/logic is wrong underneath... Any data-integrity issue is at least P1"*). Since the main workflow succeeds while tenant isolation is broken underneath, `F-02` was recalibrated to P1, and `F-13` was recategorized from `BUILT WRONG` to `ENVIRONMENT / TOOLING`.

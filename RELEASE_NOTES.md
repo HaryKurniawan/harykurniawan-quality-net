@@ -11,5 +11,6 @@
   - Tag-triggered release gate (`.github/workflows/release-gate.yml`) publishing `release-status.json` and `release-gate` commit status.
 
 ## Known Issues & Accepted Risks
-- **`F-13` (P2 — Accepted Risk, Owner: `platform-engineering`):** Native Windows local execution of `api/` is unsupported because `api/config/puma.rb` uses process forking (`workers`) and local Windows hosts may lack Ruby 3.3.2 / Redis. Mitigation: run `api/` via Linux/WSL/Docker and verify every commit in Linux CI (`ubuntu-24.04`).
-- **Unverified Live External Integrations (Out of Scope for `v1.0.0` CI):** Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` microphone capture require real credentials and physical audio devices and are verified via deterministic stubs in CI.
+- **`F-13` (P2 `ENVIRONMENT / TOOLING` — Accepted Risk, Owner: `Hary Kurniawan, Quality & Release Owner`):** Native Windows local execution of `api/` is unsupported because `api/config/puma.rb` uses process forking (`workers`) and local Windows hosts may lack Ruby 3.3.2 / Redis. Mitigation: run `api/` via Linux/WSL/Docker and verify every commit in Linux CI (`ubuntu-24.04`).
+- **`OOS-01` (Pre-Production Gate, Owner: `Hary Kurniawan + Tech Lead`):** Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` microphone capture are stubbed in headless CI; a live staging smoke test with real credentials is required before production go-live.
+- **Dependency Audit Scope:** `npm audit --audit-level=high` runs on `web/`; Ruby `bundler-audit` for `api/Gemfile.lock` is not yet wired into CI.
