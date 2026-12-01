@@ -24,7 +24,7 @@ module Api
       def resolve_scheme
         request.headers['X-Tenant-Scheme'].presence ||
           ActiveRecord::Base.connection.select_value(
-            'SELECT scheme FROM organizations LIMIT 1'
+            'SELECT scheme FROM organizations WHERE id != 0 ORDER BY id LIMIT 1'
           ) || 'test-corp'
       end
     end
