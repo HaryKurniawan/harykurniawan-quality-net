@@ -37,6 +37,8 @@ jobs:
           node-version: "22"
       - name: Run DoR gate unit tests
         run: node --test tools/dor-gate.test.mjs
+      - name: Verify fixed findings trace to real checks
+        run: node tools/verify-findings.mjs
       - name: Run confidentiality & secrets scan
         run: node tools/hygiene-check.mjs
       - name: Web npm audit (high+)

@@ -14,16 +14,20 @@ Triggered by tag `v1.0.0` via `.github/workflows/release-gate.yml`:
 
 ## Findings Summary
 - **P0 Blockers:** 1 found (`F-01`) -> **1 fixed**, **0 open**.
-- **P1 Majors:** 9 found (`F-02`–`F-09`, `F-12`) -> **9 fixed**, **0 open**. *(Note: `F-02` cross-tenant IDOR was recalibrated from P0 to P1 per brief definitions since the main flow works while tenant data/security isolation was broken underneath.)*
+- **P1 Majors:** 14 total:
+  - 8 P1 code/seam defects (`F-02`–`F-09`) -> **8 fixed**, **0 open**. *(Note: `F-02` cross-tenant IDOR was recalibrated from P0 to P1 per brief definitions since the main flow works while tenant data/security isolation was broken underneath.)*
+  - 5 P1 missing-input findings (`F-12A`–`F-12E`) -> **5 fixed** via `dor-gate` + `docs/specs/_TEMPLATE.md`, **0 open**.
+  - 1 P1 unverified core flow in CI (`OOS-01`: live Gemini audio + WebRTC) -> **accepted risk for Staging/UAT only** (**PRODUCTION BLOCKED** until staging smoke test passes).
 - **P2 Minors:** 3 found (`F-10`, `F-11`, `F-13`) -> **2 fixed**, **1 accepted risk** (`F-13`, categorized `ENVIRONMENT / TOOLING`).
 - **P3 Cosmetic:** Out of scope / none logged as blocking.
 
-## Why `v1.0.0` Is `RELEASABLE` (Not `BLOCKED`) Despite `OOS-01`
-Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture (`OOS-01`) cannot run in headless CI without real API credentials (forbidden in CI per R10) and physical audio hardware. Rather than blocking staging/UAT on external credentials, `v1.0.0` is released as a **verified staging candidate** with deterministic stubs in CI, and **production go-live (`G4`) is explicitly gated** on passing a live staging smoke test with real credentials and microphone/speaker hardware.
+## Why `v1.0.0` Is `RELEASABLE` for Staging (and Blocked for Production Until `OOS-01` Passes)
+Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture (`OOS-01`) cannot run in headless CI without real API credentials (forbidden in CI per R10) and physical audio hardware. Therefore, `v1.0.0` is released as a **verified staging candidate** with deterministic stubs in CI. **DO NOT DEPLOY TO PRODUCTION until a live staging smoke test with real `GEMINI_API_KEY` and Chrome mic/speaker hardware passes and Tech Lead co-signs Gate G4.**
 
-## Known Gate Limitations
-1. **`findings.json` Manual Registry:** `release-gate.yml` reads `open_p0_count`/`open_p1_count` from `assessment/findings.json`, which is human-edited. Mitigation: `release-gate.yml` also re-runs all RSpec and Vitest regression tests on the tagged commit via `workflow_call` so an unfixed defect fails the build even if `findings.json` is altered, and `git log -p` review verifies no tests were weakened.
-2. **Ruby `bundler-audit` Gap:** `hygiene-and-audit` runs `npm audit --audit-level=high` on `web/`, but does not yet run `bundler-audit` on `api/Gemfile.lock` (planned for next sprint).
+## Known Gate Limitations & Governance
+1. **`findings.json` Manual Registry:** `release-gate.yml` reads `open_p0_count`/`open_p1_count` from `assessment/findings.json`, which is human-edited. Mitigation: `tools/verify-findings.mjs` runs in CI to verify every `fixed` finding maps to a real test/gate reference in the codebase, `release-gate.yml` re-runs all RSpec and Vitest regression tests on the tagged commit via `workflow_call`, and `git log -p` verifies 0 weakened tests.
+2. **Solo Owner Limitation (Two-Role Co-Sign Rule):** In this solo take-home format, Hary Kurniawan acts as author, tester, and Quality/Release Owner (`F-13`). In a real delivery squad, Gate G3/G4 must be co-signed by two distinct roles (e.g., Tech Lead + QA/Release Owner) so no one passes their own work downstream unchecked.
+3. **Ruby `bundler-audit` Gap:** `hygiene-and-audit` runs `npm audit --audit-level=high` on `web/`, but does not yet run `bundler-audit` on `api/Gemfile.lock` (planned for next sprint).
 
 ## Residual & Accepted Risks (with Named Owners)
 

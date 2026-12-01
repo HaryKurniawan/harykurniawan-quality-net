@@ -12,6 +12,7 @@ function run(label, cmd, args, cwd = ROOT) {
 
 const results = [];
 results.push(["dor-gate unit tests", run("DoR Gate Tests", "node", ["--test", "tools/dor-gate.test.mjs"])]);
+results.push(["findings traceability check", run("Findings Verification", "node", ["tools/verify-findings.mjs"])]);
 results.push(["hygiene & secrets check", run("Hygiene Check", "node", ["tools/hygiene-check.mjs"])]);
 results.push(["web tests (Vitest)", run("Web Tests", "npm", ["test"], path.join(ROOT, "web"))]);
 results.push(["web build (tsc + vite)", run("Web Build", "npm", ["run", "build"], path.join(ROOT, "web"))]);

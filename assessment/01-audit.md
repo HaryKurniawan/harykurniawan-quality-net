@@ -5,7 +5,7 @@
 The platform consists of two services in a single repository: a Ruby on Rails 7 API (`api/`, PostgreSQL + Redis/Sidekiq + EventMachine WebSockets) and a React 18 TypeScript frontend (`web/`, Vite + Tailwind + Axios).
 
 **Current State & Ship / Do-Not-Ship Line:**
-- **At Initial Audit (Pre-Fix):** **DO NOT SHIP (BLOCKED)** — zero automated tests, zero specs/acceptance criteria across all 5 feature areas, 1 P0 blocker (`F-01`), and 9 P1 defects (`F-02`–`F-09`, `F-12A`–`F-12E`).
+- **At Initial Audit (Pre-Fix):** **DO NOT SHIP (BLOCKED)** — zero automated tests, zero specs/acceptance criteria across all 5 feature areas, 1 P0 blocker (`F-01`), and 13 P1 findings (8 P1 code/seam defects `F-02`–`F-09` + 5 P1 missing-input findings `F-12A`–`F-12E`).
 - **Post-Hardening (`v1.0.0`):** **RELEASABLE FOR STAGING / UAT (WITH ACCEPTED RISKS `F-13`, `OOS-01`)** — all P0 and P1 findings (`F-01`–`F-09`, `F-12`) and P2 code findings (`F-10`, `F-11`) are fixed with red-to-green CI proof; `F-13` (Windows native `api/` runtime) and `OOS-01` (live Gemini audio/WebRTC staging smoke test required before production traffic) are disclosed with named owner (`Hary Kurniawan`). See [03-release-decision.md](03-release-decision.md).
 
 **What Must Be Gated Before Any Client Sees It:**
@@ -105,7 +105,7 @@ Every major feature in the platform currently lacks formal product and engineeri
 
 ## 7. Assumptions
 
-1. **Neutralization scope (R1 / Phase 0.b):** The hiring company name, upstream repository URL, and product branding in docs, UI copy, comments, package names, and k8s manifests were neutralized across 35 files to `"the platform"` / `"Assessment Platform"` / `"core-api"`. PostgreSQL schema identifier `ai_interview` in migrations/`schema.rb`/`database.yml` and Ruby module `AiInterview` in `config/application.rb` were intentionally preserved so database migrations and Rails Zeitwerk autoloading do not break.
+1. **Neutralization scope (R1 / Phase 0.b):** The hiring company name, upstream repository URL, and product branding in docs, UI copy, comments, package names, and k8s manifests were neutralized across 35 files to `"the platform"` / `"Assessment Platform"` / `"core-api"`. PostgreSQL schema identifier `ai_interview` in migrations/`schema.rb`/`database.yml` and Ruby module `AiInterview` in `config/application.rb` were intentionally preserved so database migrations and Rails Zeitwerk autoloading do not break. If `ai_interview`/`AiInterview` is treated as a product name, this is a conscious, documented remainder that can be renamed later via a dedicated DB schema migration and Zeitwerk refactor; neither identifier appears in `README.md` or commit titles.
 2. **Invite URL target:** Candidate invite links (`/interview/:token`) are served by `web/` (port `5173` locally), not `api/` (port `3001`), so `Session#invite_url` should use `WEB_BASE_URL` (defaulting to `http://localhost:5173`) rather than `APP_BASE_URL`.
 3. **Default organization (`id=0`):** Unknown tenant schemes should return `403 TenantNotFound` rather than silently falling back to `Organization.default_organization`.
 

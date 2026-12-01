@@ -141,6 +141,17 @@
       "status": "accepted_risk",
       "owner": "Hary Kurniawan (Quality & Release Owner)",
       "check_id": "ci-linux-runtime"
+    },
+    {
+      "id": "OOS-01",
+      "severity": "P1",
+      "category": "UNVERIFIED CORE FLOW (CI-STUBBED)",
+      "area": "api/web",
+      "title": "Live Gemini Live/REST audio streaming and browser AudioWorklet capture are stubbed in CI; staging smoke test required before production",
+      "status": "accepted_risk",
+      "scope": "staging_only_prod_blocked",
+      "owner": "Hary Kurniawan (Quality & Release Owner) + Tech Lead (Staging Sign-off)",
+      "check_id": "manual-staging-smoke-test"
     }
   ]
 }
