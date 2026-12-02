@@ -40,16 +40,16 @@ node tools/run-quality-net.mjs
 | `assessment/01-audit.md` | Dibuat & Diperbarui | Mendokumentasikan temuan audit menyeluruh (`F-01` s/d `F-13`) dengan bukti `file:line`, severity P0–P3, dan status akhir. | Laporan audit lengkap yang melacak seluruh temuan dari `open` hingga `fixed` / `accepted_risk`. |
 | `assessment/findings.json` | Dibuat & Diperbarui | Menyimpan daftar temuan dalam format machine-readable agar CI release gate bisa menghitung jumlah P0/P1 yang masih terbuka secara otomatis. | Sumber data terstruktur bagi `release-gate.yml` untuk menentukan status `RELEASABLE` vs `BLOCKED`. |
 | `assessment/02-quality-system.md` | Dibuat & Diperbarui | Menjelaskan cakupan proteksi tiap check, batasan yang sengaja tidak dicakup, cara menjalankan net, bukti Red-to-Green CI, dan hasil 2 PR demo. | Dokumentasi sistem kualitas yang transparan dan dapat dijalankan ulang oleh engineer lain. |
-| `assessment/03-release-decision.md` | Dibuat | Menyatakan keputusan rilis `v1.0.0` secara jujur beserta risiko tersisa dan pemilik risiko (`owner`). | Keputusan rilis `SHIP-WITH-ACCEPTED-RISK (RELEASABLE)` dengan mitigasi & owner jelas (`F-13`). |
+| `assessment/03-release-decision.md` | Dibuat & Diperbarui | Menyatakan keputusan rilis `v1.0.2` secara jujur beserta risiko tersisa dan pemilik risiko (`owner`). | Keputusan rilis `SHIP-WITH-ACCEPTED-RISK (RELEASABLE_STAGING_ONLY)` dengan mitigasi & owner jelas (`F-13`, `OOS-01`). |
 | `assessment/notes-ai-usage.md` | Dibuat | Mencatat asumsi awal yang keliru dan koreksi berbasis verifikasi empiris selama pengerjaan. | Catatan refleksi teknis untuk sesi live defense. |
-| `RELEASE_NOTES.md` | Dibuat | Menyatakan secara akurat apa yang dikirim di `v1.0.0` dan known issues tanpa klaim berlebihan. | Catatan rilis resmi untuk tag `v1.0.0`. |
+| `RELEASE_NOTES.md` | Dibuat & Diperbarui | Menyatakan secara akurat apa yang dikirim di `v1.0.2` dan known issues tanpa klaim berlebihan. | Catatan rilis resmi untuk tag `v1.0.2`. |
 
 ### B. Quality Gate, CI/CD, & Tooling
 | File | Status | Alasan & Mengapa Diubah/Dibuat | Hasil yang Dihasilkan |
 |---|---|---|---|
 | `.github/pull_request_template.md` | Dibuat | Mewajibkan setiap PR mencantumkan linked spec, design plan, bukti test, dan catatan risiko/rollback. | Template PR standar yang diparsing oleh `dor-gate`. |
 | `docs/specs/_TEMPLATE.md` & `docs/specs/vacancy-empty-hint.md` | Dibuat | Mengatasi temuan `F-12` (tidak adanya PRD/AC/Design Plan) dan menyediakan contoh spec valid untuk PR #2. | Konvensi spec dengan format Given/When/Then yang terverifikasi otomatis. |
-| `tools/dor-gate.mjs` & `tools/dor-gate.test.mjs` | Dibuat | Menegakkan Definition of Ready/Done di CI (memblokir PR kode tanpa spec/AC/design plan/test; mengecualikan perubahan docs-only) beserta unit test fixture blocked/passing/exempt. | Gate PR otomatis + 3 unit test `node:test` yang lolos. |
+| `tools/dor-gate.mjs` & `tools/dor-gate.test.mjs` | Dibuat | Menegakkan Definition of Ready/Done di CI (memblokir PR kode tanpa spec/AC/design plan/test; mengecualikan perubahan docs-only) beserta unit test fixture blocked/passing/exempt. | Gate PR otomatis + 4 unit test `node:test` yang lolos. |
 | `tools/hygiene-check.mjs` | Dibuat | Memastikan tidak ada secret, file `.env`, atau nama perusahaan/produk yang bocor ke working tree maupun git history. | Pemindaian otomatis yang menghasilkan 0 temuan kebocoran. |
 | `tools/run-quality-net.mjs` | Dibuat | Menyediakan satu perintah lokal untuk menjalankan DoR tests, hygiene check, Vitest, Vite build, dan RSpec (jika Ruby tersedia). | Satu command deterministik untuk verifikasi lokal. |
 | `.github/workflows/ci.yml` | Dibuat | Menjalankan `dor-gate`, `hygiene-and-audit`, `web-test-and-build`, dan `api-test` (PostgreSQL 16 + Redis 7, `ubuntu-24.04` Ruby 3.3.2). | Pipeline CI yang terbukti RED pada bug asli lalu GREEN setelah perbaikan. |

@@ -1,6 +1,6 @@
-# Release Notes — v1.0.0
+# Release Notes — v1.0.2
 
-## What `v1.0.0` Delivers
+## What `v1.0.2` Delivers
 - **Multi-tenant API & Web Platform (`api/`, `web/`):**
   - Enforced tenant isolation across `Portfolio`, `PortfolioSkill`, and `FitGapReport` endpoints (`F-02`), plus fail-closed tenant resolution (`F-03`).
   - Aligned local API (`3001`) and Web (`5173`) configuration and candidate `invite_url` generation (`F-01`).

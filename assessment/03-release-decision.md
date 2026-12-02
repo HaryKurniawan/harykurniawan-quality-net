@@ -1,10 +1,10 @@
-# Release Decision — `v1.0.1`
+# Release Decision — `v1.0.2`
 
 ## Recommendation
 **SHIP-WITH-ACCEPTED-RISK (`RELEASABLE_STAGING_ONLY`; Production Go-Live BLOCKED until `OOS-01` Staging Smoke Test passes)**
 
 ## What the Release Gate Checked
-Triggered by tag `v1.0.1` (superseding `v1.0.0`) via `.github/workflows/release-gate.yml`:
+Triggered by tag `v1.0.2` (superseding `v1.0.1` and `v1.0.0`) via `.github/workflows/release-gate.yml`:
 1. Re-executed the full CI net (`.github/workflows/ci.yml` via `workflow_call`):
    - `hygiene-and-audit`: DoR gate unit tests (3/3), confidentiality & secrets scan (0 hits), `npm audit --audit-level=high` (0 vulnerabilities).
    - `web-test-and-build`: Vitest regression suite (8 tests across `findings-regression.test.tsx` and `vacancy-list.test.tsx`) + `tsc && vite build`.
@@ -21,14 +21,14 @@ Triggered by tag `v1.0.1` (superseding `v1.0.0`) via `.github/workflows/release-
 - **P2 Minors:** 3 found (`F-10`, `F-11`, `F-13`) -> **2 fixed**, **1 accepted risk** (`F-13`, categorized `ENVIRONMENT / TOOLING`).
 - **P3 Cosmetic:** Out of scope / none logged as blocking.
 
-## Why `v1.0.1` Is `RELEASABLE` for Staging (and Blocked for Production Until `OOS-01` Passes)
-Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture (`OOS-01`) cannot run in headless CI without real API credentials (forbidden in CI per R10) and physical audio hardware. Therefore, `v1.0.1` is released as a **verified staging candidate** with deterministic stubs in CI. **DO NOT DEPLOY TO PRODUCTION until a live staging smoke test with real `GEMINI_API_KEY` and Chrome mic/speaker hardware passes and Tech Lead co-signs Gate G4.**
+## Why `v1.0.2` Is `RELEASABLE` for Staging (and Blocked for Production Until `OOS-01` Passes)
+Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture (`OOS-01`) cannot run in headless CI without real API credentials (forbidden in CI per R10) and physical audio hardware. Therefore, `v1.0.2` is released as a **verified staging candidate** with deterministic stubs in CI. **DO NOT DEPLOY TO PRODUCTION until a live staging smoke test with real `GEMINI_API_KEY` and Chrome mic/speaker hardware passes and Tech Lead co-signs Gate G4.**
 
 ## Known Gate Limitations & Governance
 1. **`findings.json` Manual Registry:** `release-gate.yml` reads `open_p0_count`/`open_p1_count` from `assessment/findings.json`, which is human-edited. Mitigation: `tools/verify-findings.mjs` runs in CI to verify every `fixed` finding maps to a real test/gate reference in the codebase, `release-gate.yml` re-runs all RSpec and Vitest regression tests on the tagged commit via `workflow_call`, and `git log -p` verifies 0 weakened tests.
 2. **Solo Owner Limitation (Two-Role Co-Sign Rule):** In this solo take-home format, Hary Kurniawan acts as author, tester, and Quality/Release Owner (`F-13`). In a real delivery squad, Gate G3/G4 must be co-signed by two distinct roles (e.g., Tech Lead + QA/Release Owner) so no one passes their own work downstream unchecked.
 3. **Ruby `bundler-audit` Gap:** `hygiene-and-audit` runs `npm audit --audit-level=high` on `web/`, but does not yet run `bundler-audit` on `api/Gemfile.lock` (planned for next sprint).
-4. **Release Tag History (`v1.0.0` -> `v1.0.1`):** During early pre-submission hardening, tag `v1.0.0` was re-pointed to `6e63e07` (Release Gate Run `46696123282`). Following immutable release-tag discipline, subsequent final hardening (`dor-gate` file-stem relevance tightening, `api/k8s/deployment.yaml` comment neutralization, and recursive dotfile look-around documentation) is tagged cleanly as `v1.0.1` rather than moving `v1.0.0` again.
+4. **Release Tag History (`v1.0.0` -> `v1.0.1` -> `v1.0.2`):** During early pre-submission hardening, tag `v1.0.0` was re-pointed to `6e63e07` (Release Gate Run `46696123282`). Following immutable release-tag discipline, `v1.0.1` (`5dbd9b1`, Run `46819267292`) shipped the `dor-gate` and `k8s` hardening, and `v1.0.2` synchronizes `RELEASE_NOTES.md`, `assessment/01-audit.md`, `assessment/03-release-decision.md`, and `README.md` cleanly without moving prior tags.
 
 ## Residual & Accepted Risks (with Named Owners)
 

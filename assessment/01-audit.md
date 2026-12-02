@@ -6,7 +6,7 @@ The platform consists of two services in a single repository: a Ruby on Rails 7 
 
 **Current State & Ship / Do-Not-Ship Line:**
 - **At Initial Audit (Pre-Fix):** **DO NOT SHIP (BLOCKED)** — zero automated tests, zero specs/acceptance criteria across all 5 feature areas, 1 P0 blocker (`F-01`), and 13 P1 findings (8 P1 code/seam defects `F-02`–`F-09` + 5 P1 missing-input findings `F-12A`–`F-12E`).
-- **Post-Hardening (`v1.0.0`):** **RELEASABLE FOR STAGING / UAT (WITH ACCEPTED RISKS `F-13`, `OOS-01`)** — all P0 and P1 findings (`F-01`–`F-09`, `F-12`) and P2 code findings (`F-10`, `F-11`) are fixed with red-to-green CI proof; `F-13` (Windows native `api/` runtime) and `OOS-01` (live Gemini audio/WebRTC staging smoke test required before production traffic) are disclosed with named owner (`Hary Kurniawan`). See [03-release-decision.md](03-release-decision.md).
+- **Post-Hardening (`v1.0.2`):** **RELEASABLE FOR STAGING / UAT (WITH ACCEPTED RISKS `F-13`, `OOS-01`)** — all P0 and P1 findings (`F-01`–`F-09`, `F-12`) and P2 code findings (`F-10`, `F-11`) are fixed with red-to-green CI proof; `F-13` (Windows native `api/` runtime) and `OOS-01` (live Gemini audio/WebRTC staging smoke test required before production traffic) are disclosed with named owner (`Hary Kurniawan`). See [03-release-decision.md](03-release-decision.md).
 
 **What Must Be Gated Before Any Client Sees It:**
 1. **Multi-tenant isolation (F-02, F-03):** `Portfolio`, `PortfolioSkill`, and `FitGapReport` queries must be tenant-scoped, and unknown tenant schemes must fail closed instead of falling back to `id=0`.
