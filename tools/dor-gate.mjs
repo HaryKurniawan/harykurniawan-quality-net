@@ -115,12 +115,11 @@ export function evaluateDor({ prBody = "", changedFiles = [], repoRoot = process
         const lowerSpec = specContent.toLowerCase();
         const hasRelevance = touchedSource.some((f) => {
           const stem = path.basename(f, path.extname(f)).toLowerCase();
-          const area = f.split("/")[0].toLowerCase();
-          return lowerSpec.includes(stem) || lowerSpec.includes(area);
+          return lowerSpec.includes(stem);
         });
         if (!hasRelevance) {
           failures.push(
-            `Spec \`${specRelPath}\` does not mention any changed area/file stem (${touchedSource.slice(0, 2).join(", ")}).`
+            `Spec \`${specRelPath}\` does not mention any changed file stem (${touchedSource.slice(0, 2).join(", ")}).`
           );
         }
       }

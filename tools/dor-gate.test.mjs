@@ -34,7 +34,7 @@ test("PASSING fixture: accepts PR with valid spec, AC, design plan, risk note, a
 - **Then** the API returns 404 Not Found.
 
 ## Design Plan
-- **API / DB changes:** Scope Portfolio lookup through Session.
+- **API / DB changes:** Scope Portfolio lookup through Session in \`api/app/controllers/api/v1/portfolios_controller.rb\`.
 `,
     "utf8"
   );
@@ -67,4 +67,25 @@ test("EXEMPT fixture: allows docs-only changes without test files", () => {
   });
   assert.equal(res.ok, true);
   assert.equal(res.exempt, true);
+});
+
+test("BLOCKED fixture: rejects PR when linked spec only mentions top-level area, not changed file stem", () => {
+  const res = evaluateDor({
+    prBody: `
+### 1. Linked Spec & Acceptance Criteria
+- [x] Linked spec file: \`docs/specs/vacancy-empty-hint.md\`
+
+### 2. Design Plan
+Unrelated change to SkillPicker.
+
+### 4. Risk & Rollback
+- **Severity touched:** P2
+- **Risk / Rollback note:** Revert component change.
+`,
+    changedFiles: ["web/src/components/assessment/SkillPicker.tsx", "web/src/__tests__/findings-regression.test.tsx"],
+    repoRoot: process.cwd(),
+  });
+
+  assert.equal(res.ok, false);
+  assert.ok(res.failures.some((f) => /does not mention any changed file stem/i.test(f)));
 });

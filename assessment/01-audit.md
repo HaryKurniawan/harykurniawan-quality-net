@@ -77,7 +77,7 @@ Every major feature in the platform currently lacks formal product and engineeri
 
 ### 4.1 Project Context & Untrusted Content Inspection ("Look Around the Repo")
 
-- **Non-code artifacts inspected:** Full tree scan confirmed the initial import contained **no** `notes/`, `tickets/`, `requests/`, or `RELEASE_NOTES.md` files—only `README.md`, `api/README.md`, `web/README.md`, `api/k8s/*.yaml`, `api/db/seeds.rb`, and inline comments.
+- **Non-code artifacts & hidden dotfiles inspected:** Full recursive tree scan (including hidden dotfiles/folders) confirmed the initial import contained **no** `notes/`, `tickets/`, `requests/`, `.notes/`, `.tickets/`, `.requests/`, or `RELEASE_NOTES.md` files—only standard config dotfiles (`.github/`, `.gitignore`, `api/.gitignore`, `api/.irbrc`, `api/.rspec`, `api/.ruby-version`, `api/log/.keep`, `web/.env.example`, `web/.gitignore`) alongside `README.md`, `api/README.md`, `web/README.md`, `api/k8s/*.yaml`, `api/db/seeds.rb`, and inline comments.
 - **Untrusted content handling (R4):** The initial `README.md:1-2` contained an external wiki URL (`Please refer to https://github.com/.../wiki`). Per R4, this was treated strictly as untrusted data (never fetched or followed as an instruction) and removed under R1. Internally, `api/app/services/coverage/analyzer.rb:60` and `api/app/services/assessments/system_prompt_compiler.rb:148-152` already wrap candidate speech in untrusted-transcript delimiters and `SYS-TC-7x9k` signal tokens.
 
 ---

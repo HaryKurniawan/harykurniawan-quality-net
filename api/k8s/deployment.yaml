@@ -42,7 +42,7 @@ spec:
           value: paragon-compute-class-tau-nodepool
           effect: NoSchedule
 
-      # Prevent more than 1 ai-interview pod per physical node.
+      # Prevent more than 1 pod of the platform per physical node.
       # Required (not preferred) so the constraint is never violated.
       affinity:
         podAntiAffinity:
