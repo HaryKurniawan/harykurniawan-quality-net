@@ -13,7 +13,7 @@ Triggered by tag `v1.0.0` via `.github/workflows/release-gate.yml`:
 3. Published `release-status.json` artifact, `release-gate` commit status, and human-readable job summary.
 
 ## Findings Summary
-- **P0 Blockers:** 1 found (`F-01`) -> **1 fixed**, **0 open**.
+- **P0 Blockers:** 1 found (`F-01`) -> **1 fixed**, **0 open**. *(Kept P0 because `Session#invite_url` pointed candidates to `:3001` API 404; candidates cannot work around a broken invite link via developer `.env` overrides.)*
 - **P1 Majors:** 14 total:
   - 8 P1 code/seam defects (`F-02`–`F-09`) -> **8 fixed**, **0 open**. *(Note: `F-02` cross-tenant IDOR was recalibrated from P0 to P1 per brief definitions since the main flow works while tenant data/security isolation was broken underneath.)*
   - 5 P1 missing-input findings (`F-12A`–`F-12E`) -> **5 fixed** via `dor-gate` + `docs/specs/_TEMPLATE.md`, **0 open**.
@@ -28,6 +28,7 @@ Live Google Gemini Live/REST audio streaming and browser `AudioWorklet` capture 
 1. **`findings.json` Manual Registry:** `release-gate.yml` reads `open_p0_count`/`open_p1_count` from `assessment/findings.json`, which is human-edited. Mitigation: `tools/verify-findings.mjs` runs in CI to verify every `fixed` finding maps to a real test/gate reference in the codebase, `release-gate.yml` re-runs all RSpec and Vitest regression tests on the tagged commit via `workflow_call`, and `git log -p` verifies 0 weakened tests.
 2. **Solo Owner Limitation (Two-Role Co-Sign Rule):** In this solo take-home format, Hary Kurniawan acts as author, tester, and Quality/Release Owner (`F-13`). In a real delivery squad, Gate G3/G4 must be co-signed by two distinct roles (e.g., Tech Lead + QA/Release Owner) so no one passes their own work downstream unchecked.
 3. **Ruby `bundler-audit` Gap:** `hygiene-and-audit` runs `npm audit --audit-level=high` on `web/`, but does not yet run `bundler-audit` on `api/Gemfile.lock` (planned for next sprint).
+4. **Release Tag Re-Pointing Note:** During pre-submission case-study hardening, tag `v1.0.0` was re-pointed to `6e63e07` (Release Gate Run `46696123282`) so the tagged commit reflects the final `findings.json` governance and IDE TypeScript fixes; in production operations, release tags are immutable and subsequent fixes ship as `v1.0.1`.
 
 ## Residual & Accepted Risks (with Named Owners)
 

@@ -72,7 +72,7 @@ This runs:
 **GREEN Run (after root-cause fixes only, zero weakened/skipped assertions):**
 - URL: https://github.com/HaryKurniawan/harykurniawan-quality-net/actions/runs/46656990087 (commit `df11080`)
 - `API RSpec Suite`: **GREEN** (8/8 examples passed in 41s against PostgreSQL 16 + Redis 7).
-- `Web Tests & Build`: **GREEN** (7/7 Vitest tests + `tsc && vite build` passed in 22s).
+- `Web Tests & Build`: **GREEN** (7/7 Vitest tests on initial GREEN proof `df11080`, plus `tsc && vite build` in 22s; increased to 8/8 after PR #2 added `vacancy-list.test.tsx`).
 - `Hygiene & Dependency Audit`: **GREEN** (13s).
 
 | Finding | Red Run | Fix Commit | Green Run | What Changed |
